@@ -1,0 +1,46 @@
+=========================================================
+AGENT AI USAGE STRATEGY - AUTONOMOUS DEVOPS COMPANION (ADC)
+=========================================================
+
+1. THE WORKHORSE: Claude Sonnet 4.6 (High · 1x)
+---------------------------------------------------------
+USE FOR: 90% of development (Coding & Implementation).
+PHASES: 
+ - Phase 1 (Memory): Writing Prisma schemas & pgvector migrations.
+ - Phase 2 (Connectivity): Building MCP servers & transport layers.
+ - Phase 4 (Interface): Next.js components & Vercel AI SDK logic.
+STRENGTH: Intelligence parity with flagship models; high speed.
+
+2. THE ARCHITECT: Claude Opus 4.6 (High · 3x)
+---------------------------------------------------------
+USE FOR: Complex reasoning & high-stakes logic.
+PHASES: 
+ - Phase 3 (The Brain): Designing LangGraph State Schemas.
+ - Logic: Debugging infinite loops & agentic "hallucinations."
+ - Refactoring: Complex, multi-file code structural changes.
+STRENGTH: Massive context retention; superior architectural logic.
+
+3. THE SPECIALIST: GPT-5.4 (Medium · 1x)
+---------------------------------------------------------
+USE FOR: Terminal, OS control, and research.
+PHASES: 
+ - Connectivity: Writing CLI tools that interact with MCP.
+ - Documentation: Parsing huge external docs or GitHub issues.
+ - Automation: Running and analyzing local terminal commands.
+STRENGTH: Leader in Terminal-Bench and OS navigation.
+
+4. THE LABORER: GPT-4.1 (0x)
+---------------------------------------------------------
+USE FOR: Repetitive, low-logic tasks.
+PHASES: 
+ - Testing: Writing Jest/Vitest unit tests.
+ - Styling: CSS Modules, Tailwind boilerplate, and basic UI.
+ - Metadata: Writing README.md and JSDoc comments.
+STRENGTH: Resource-efficient (Free/0x cost).
+
+=========================================================
+LEAD ENGINEER PRO-TIP:
+Use Sonnet 4.6 to build the "body" (the code), but use 
+Opus 4.6 to build the "brain" (the graph logic). 
+Never waste 3x credits on CSS or Unit Tests!
+=========================================================

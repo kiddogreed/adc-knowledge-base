@@ -1,0 +1,40 @@
+{
+  "name": "adc-knowledge-base",
+  "version": "0.1.0",
+  "description": "ADC Phase 1 — pgvector knowledge base (Prisma + local embeddings + Express)",
+  "scripts": {
+    "start": "ts-node -r dotenv/config src/server.ts",
+    "seed": "ts-node -r dotenv/config src/seedVectors.ts",
+    "search": "ts-node -r dotenv/config src/searchSimilar.ts",
+    "test":        "jest --runInBand --forceExit",
+    "test:watch":  "jest --watch",
+    "db:migrate":  "npx prisma migrate dev",
+    "db:generate": "npx prisma generate",
+    "db:studio":   "npx prisma studio"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.ts"],
+    "transform": {
+      "^.+\\.ts$": ["ts-jest", { "tsconfig": "tsconfig.json" }]
+    }
+  },
+  "dependencies": {
+    "@prisma/client": "^5.14.0",
+    "express": "^4.19.2",
+    "multer": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jest":    "^29.5.12",
+    "@types/multer":  "^2.1.0",
+    "@types/node":    "^20.0.0",
+    "dotenv":         "^16.4.5",
+    "jest":           "^29.7.0",
+    "prisma":         "^5.14.0",
+    "ts-jest":        "^29.1.4",
+    "ts-node":        "^10.9.2",
+    "typescript":     "^5.4.5"
+  }
+}

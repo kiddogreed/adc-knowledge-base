@@ -1,0 +1,21 @@
+// Prisma Schema — ADC Phase 1: Knowledge Base
+// pgvector is handled via a custom migration (see prisma/migrations/20260403000000_init)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// CodeSnippet stores raw text chunks alongside their 1536-dim OpenAI embeddings.
+// The `embedding` field uses an Unsupported type because Prisma does not natively
+// model pgvector — the column is created manually in the migration SQL.
+model CodeSnippet {
+  id        Int                        @id @default(autoincrement())
+  content   String                     // Raw text chunk (~500 chars)
+  embedding Unsupported("vector(384)")?   // Local model: all-MiniLM-L6-v2 (384-dim)
+  createdAt DateTime                   @default(now())
+}
