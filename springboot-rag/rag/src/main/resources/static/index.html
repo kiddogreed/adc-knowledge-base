@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADC — Knowledge Base</title>
+  <style>
+    :root {
+      --bg:       #0d1117;
+      --surface:  #161b22;
+      --border:   #30363d;
+      --accent:   #58a6ff;
+      --green:    #3fb950;
+      --text:     #e6edf3;
+      --muted:    #8b949e;
+      --danger:   #f85149;
+      --warning:  #d29922;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ─── Header ────────────────────────────────────────────── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    header h1  { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+    header p   { font-size: 0.85rem; color: var(--muted); }
+    .badge {
+      margin-left: auto;
+      background: rgba(88,166,255,.1);
+      border: 1px solid rgba(88,166,255,.3);
+      color: var(--accent);
+      padding: .2rem .65rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      white-space: nowrap;
+    }
+
+    /* ─── Layout ────────────────────────────────────────────── */
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    /* ─── Card ──────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .card h2 {
+      font-size: .95rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    /* ─── Inputs ────────────────────────────────────────────── */
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: .75rem 1rem;
+      border-radius: 6px;
+      font-size: .95rem;
+      resize: vertical;
+      min-height: 80px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .2s;
+    }
+    textarea:focus { border-color: var(--accent); }
+
+    /* ─── Buttons ───────────────────────────────────────────── */
+    .btn-row { display: flex; gap: .6rem; margin-top: .75rem; align-items: center; flex-wrap: wrap; }
+
+    button {
+      padding: .45rem 1.1rem;
+      border-radius: 6px;
+      border: none;
+      font-size: .875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+
+    .btn-blue  { background: var(--accent); color: #0d1117; }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-green { background: var(--green); color: #0d1117; }
+
+    /* ─── Status text ───────────────────────────────────────── */
+    .status { font-size: .82rem; color: var(--muted); }
+    .status.ok  { color: var(--green); }
+    .status.err { color: var(--danger); }
+
+    /* ─── Answer block ──────────────────────────────────────── */
+    #answer-box { margin-top: 1.25rem; display: none; }
+    .section-label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      margin-bottom: .4rem;
+    }
+    .answer-text {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 1rem;
+      font-size: .9rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    /* ─── Sources ───────────────────────────────────────────── */
+    #sources-box { margin-top: 1.25rem; display: none; }
+    .source-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: .65rem;
+    }
+    .source-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .4rem;
+    }
+    .source-title { font-size: .8rem; font-weight: 600; color: var(--accent); }
+    .source-score { font-size: .75rem; color: var(--muted); font-family: monospace; }
+    .source-body  {
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      white-space: pre-wrap;
+      max-height: 90px;
+      overflow: hidden;
+    }
+    .source-body.expanded { max-height: none; }
+    .toggle-btn {
+      background: none;
+      border: none;
+      padding: .2rem 0;
+      font-size: .75rem;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* ─── Drop zone ─────────────────────────────────────────── */
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .dropzone:hover, .dropzone.over { border-color: var(--accent); background: rgba(88,166,255,.05); }
+    .dropzone input { display: none; }
+    .dropzone p { color: var(--muted); font-size: .875rem; }
+    .dropzone p strong { color: var(--text); }
+    #file-name { margin-top: .4rem; font-size: .82rem; color: var(--accent); }
+
+    /* ─── LLM badge ─────────────────────────────────────────── */
+    .llm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .72rem;
+      padding: .18rem .55rem;
+      border-radius: 999px;
+      border: 1px solid;
+    }
+    .llm-badge.on  { color: var(--green);   border-color: rgba(63,185,80,.35);  background: rgba(63,185,80,.1); }
+    .llm-badge.off { color: var(--warning); border-color: rgba(210,153,34,.35); background: rgba(210,153,34,.1); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    /* ─── Spinner ───────────────────────────────────────────── */
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,.1);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .55s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    code { font-family: 'Courier New', monospace; font-size: .85em; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>⚡ ADC Knowledge Base</h1>
+    <p>Autonomous DevOps Companion — Phase 1 · Local · Free</p>
+  </div>
+  <span class="badge">pgvector + all-MiniLM-L6-v2</span>
+</header>
+
+<main>
+
+  <!-- ─── Q&A Card ────────────────────────────────────────── -->
+  <div class="card">
+    <h2>🔍 Ask a Question</h2>
+    <textarea id="q-input"
+      placeholder="e.g. What is RAG? How do I add indexes to Prisma foreign keys?"></textarea>
+
+    <div class="btn-row">
+      <button class="btn-blue"  id="ask-btn"    onclick="handleAsk()">Ask with LLM</button>
+      <button class="btn-ghost" id="search-btn" onclick="handleSearch()">Search Only</button>
+      <span class="status" id="ask-status"></span>
+      <span id="llm-badge-slot"></span>
+    </div>
+
+    <!-- Answer -->
+    <div id="answer-box">
+      <div class="section-label">Answer</div>
+      <div class="answer-text" id="answer-text"></div>
+    </div>
+
+    <!-- Sources -->
+    <div id="sources-box">
+      <div class="section-label" style="margin-top:1rem">Relevant Sources</div>
+      <div id="sources-list"></div>
+    </div>
+  </div>
+
+  <!-- ─── Upload Card ──────────────────────────────────────── -->
+  <div class="card">
+    <h2>📄 Upload a Document</h2>
+    <p style="color:var(--muted);font-size:.875rem;margin-bottom:1rem">
+      Upload a <code>.md</code> or <code>.txt</code> file to add it to the knowledge base.
+      It will be auto-chunked, embedded locally, and immediately searchable.
+    </p>
+
+    <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+      <input type="file" id="file-input" accept=".md,.txt" onchange="onFileSelect(event)" />
+      <p><strong>Click to select</strong> or drag & drop a file</p>
+      <p style="font-size:.75rem;margin-top:.25rem">Accepts .md and .txt — max 5 MB</p>
+      <div id="file-name"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-green" id="upload-btn" onclick="handleUpload()" disabled>
+        Upload & Seed
+      </button>
+      <span class="status" id="upload-status"></span>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  let selectedFile = null;
+
+  // ─── Drag & Drop ────────────────────────────────────────────────────────
+  const dz = document.getElementById('dropzone');
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault(); dz.classList.remove('over');
+    if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+  });
+
+  function onFileSelect(e) { if (e.target.files[0]) setFile(e.target.files[0]); }
+  function setFile(f) {
+    selectedFile = f;
+    document.getElementById('file-name').textContent =
+      `📎 ${f.name}  (${(f.size / 1024).toFixed(1)} KB)`;
+    document.getElementById('upload-btn').disabled = false;
+    document.getElementById('upload-status').textContent = '';
+  }
+
+  // ─── Ask with LLM ───────────────────────────────────────────────────────
+  async function handleAsk() {
+    const query = document.getElementById('q-input').value.trim();
+    if (!query) return;
+    setAskBusy(true);
+    try {
+      const res  = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, topK: 3 }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      // LLM status badge
+      const slot = document.getElementById('llm-badge-slot');
+      slot.innerHTML = data.llmAvailable
+        ? '<span class="llm-badge on"><span class="dot"></span>Ollama online</span>'
+        : '<span class="llm-badge off"><span class="dot"></span>Ollama offline</span>';
+
+      // Show answer
+      show('answer-box');
+      document.getElementById('answer-text').textContent = data.answer;
+
+      // Show sources
+      renderSources(data.sources);
+
+    } catch (err) {
+      setAskStatus('✗ ' + err.message, 'err');
+    } finally {
+      setAskBusy(false);
+    }
+  }
+
+  // ─── Search Only ────────────────────────────────────────────────────────
+  async function handleSearch() {
+    const query = document.getElementById('q-input').value.trim();
+    if (!query) return;
+    setAskBusy(true);
+    try {
+      const res  = await fetch('/api/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, topK: 3 }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      hide('answer-box');
+      document.getElementById('llm-badge-slot').innerHTML = '';
+      renderSources(data.results);
+
+    } catch (err) {
+      setAskStatus('✗ ' + err.message, 'err');
+    } finally {
+      setAskBusy(false);
+    }
+  }
+
+  // ─── Upload & Seed ──────────────────────────────────────────────────────
+  async function handleUpload() {
+    if (!selectedFile) return;
+    const fd = new FormData();
+    fd.append('file', selectedFile);
+    setUploadStatus('Embedding and storing...', '');
+    document.getElementById('upload-btn').disabled = true;
+    try {
+      const res  = await fetch('/api/upload', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      setUploadStatus('✓ ' + data.message, 'ok');
+      selectedFile = null;
+      document.getElementById('file-name').textContent = '';
+      document.getElementById('file-input').value = '';
+    } catch (err) {
+      setUploadStatus('✗ ' + err.message, 'err');
+      document.getElementById('upload-btn').disabled = false;
+    }
+  }
+
+  // ─── Render sources ─────────────────────────────────────────────────────
+  function renderSources(sources) {
+    const box  = document.getElementById('sources-box');
+    const list = document.getElementById('sources-list');
+    if (!sources || sources.length === 0) { hide('sources-box'); return; }
+
+    show('sources-box');
+    list.innerHTML = sources.map((r, i) => {
+      const pct = ((1 - r.distance) * 100).toFixed(1);
+      const cid = `sc-${i}`;
+      return `
+        <div class="source-card">
+          <div class="source-head">
+            <span class="source-title">Source ${i + 1} &nbsp;[id: ${r.id}]</span>
+            <span class="source-score">similarity: ${pct}%</span>
+          </div>
+          <div class="source-body" id="${cid}">${esc(r.content)}</div>
+          <button class="toggle-btn" onclick="toggleSrc('${cid}',this)">Show more</button>
+        </div>`;
+    }).join('');
+  }
+
+  function toggleSrc(id, btn) {
+    const el = document.getElementById(id);
+    const exp = el.classList.toggle('expanded');
+    btn.textContent = exp ? 'Show less' : 'Show more';
+  }
+
+  // ─── Helpers ────────────────────────────────────────────────────────────
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function show(id) { document.getElementById(id).style.display = 'block'; }
+  function hide(id) { document.getElementById(id).style.display = 'none';  }
+
+  function setAskBusy(busy) {
+    document.getElementById('ask-btn').disabled    = busy;
+    document.getElementById('search-btn').disabled = busy;
+    if (busy) {
+      setAskStatus('', '');
+      document.getElementById('llm-badge-slot').innerHTML = '';
+    }
+  }
+  function setAskStatus(msg, cls) {
+    const el = document.getElementById('ask-status');
+    el.textContent = msg; el.className = `status ${cls}`;
+  }
+  function setUploadStatus(msg, cls) {
+    const el = document.getElementById('upload-status');
+    el.textContent = msg; el.className = `status ${cls}`;
+  }
+
+  // Ctrl+Enter / Cmd+Enter to ask
+  document.getElementById('q-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) handleAsk();
+  });
+</script>
+</body>
+</html>
